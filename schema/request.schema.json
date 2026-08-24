@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zomer/courtreq/schema/request.schema.json",
+  "title": "courtreq filing request",
+  "description": "מבנה הנתונים האחיד ליצירת בקשה לבית משפט",
+  "type": "object",
+  "required": [
+    "case",
+    "request"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "הערה חופשית — מאיזה מסמך שוחזרה הדוגמה"
+    },
+    "case": {
+      "type": "object",
+      "description": "פרטי התיק — קבועים, נשמרים פעם אחת לכל לקוח",
+      "required": [
+        "court",
+        "docket",
+        "client",
+        "counsel"
+      ],
+      "properties": {
+        "court": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "שם בית המשפט, למשל \"בבית המשפט השלום\""
+            },
+            "city_line": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "שורת העיר, למשל \"ברמלה/ראשון לציון\""
+            },
+            "judge": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "שם השופט/ת, אם ידוע"
+            }
+          }
+        },
+        "docket": {
+          "type": "object",
+          "required": [
+            "type",
+            "number"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "סוג התיק: ת\"פ / ג\"פ / ה\"ת / ת\"א"
+            },
+            "number": {
+              "type": "string",
+              "description": "מספר התיק"
+            }
+          }
+        },
+        "client": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "שם הלקוח"
+            },
+            "gender": {
+              "enum": [
+                "m",
+                "f",
+                "mp",
+                "fp"
+              ],
+              "default": "m",
+              "description": "מגדר — קובע את כל ההטיות בגוף הבקשה"
+            },
+            "role": {
+              "enum": [
+                "applicant",
+                "respondent",
+                "defendant"
+              ],
+              "default": "applicant",
+              "description": "תפקיד הלקוח בתיק"
+            },
+            "id_number": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "ת\"ז"
+            },
+            "defendant_index": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "סימון בכתב האישום, למשל \"נאשם 2\""
+            }
+          }
+        },
+        "counsel": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "שם עורך הדין החתום"
+            },
+            "gender": {
+              "enum": [
+                "m",
+                "f",
+                "mp",
+                "fp"
+              ],
+              "default": "f",
+              "description": "מגדר עורך הדין — מטה את ההתייחסויות ל\"החמ\""
+            },
+            "license": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "מספר רישיון (מ.ר.)"
+            },
+            "address": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "כתובת המשרד"
+            },
+            "phone": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "טלפון"
+            },
+            "fax": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "פקס"
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "דוא\"ל"
+            }
+          }
+        },
+        "opponent": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "תווית הצד שכנגד, ברירת מחדל \"המשיבה\""
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "שם הצד שכנגד, ברירת מחדל \"מדינת ישראל\""
+            },
+            "counsel": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "ב\"כ הצד שכנגד"
+            },
+            "counsel_gender": {
+              "enum": [
+                "m",
+                "f"
+              ],
+              "default": "m"
+            }
+          }
+        },
+        "co_parties": {
+          "type": "array",
+          "description": "נאשמים נוספים בתיק",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "למשל \"נאשמת 2\""
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "שם"
+              },
+              "counsel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "ב\"כ"
+              },
+              "counsel_gender": {
+                "enum": [
+                  "m",
+                  "f"
+                ],
+                "default": "m"
+              }
+            }
+          }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "description": "השדות הייחודיים לבקשה הספציפית",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "postpone_hearing",
+            "cancel_hearing",
+            "exempt_appearance",
+            "change_hearing_time",
+            "obviate_hearing",
+            "propose_date",
+            "extension_of_time",
+            "procedural_order",
+            "re_summon",
+            "upload_protocol",
+            "free_form"
+          ],
+          "description": "סוג הבקשה — קובע את הכותרת, הפתיחה וסדר הפסקאות"
+        },
+        "modifiers": {
+          "type": "object",
+          "description": "משנים את הכותרת ואת פסקת הפתיחה בלבד",
+          "properties": {
+            "urgent": {
+              "type": "boolean",
+              "default": false,
+              "description": "מוסיף \"דחופה\" לכותרת"
+            },
+            "agreed": {
+              "type": "boolean",
+              "default": false,
+              "description": "מוסיף \"בהסכמה\" לכותרת"
+            },
+            "amended": {
+              "type": "boolean",
+              "default": false,
+              "description": "מוסיף \"מתוקנת\" לכותרת"
+            },
+            "plural": {
+              "type": "boolean",
+              "default": false,
+              "description": "דחיית דיונים ברבים"
+            }
+          }
+        },
+        "title_override": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "כותרת מלאה במקום זו הנגזרת אוטומטית"
+        },
+        "opening_override": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "פסקת פתיחה מלאה במקום זו הנגזרת אוטומטית"
+        },
+        "hearing": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "מועד הדיון הקבוע"
+            },
+            "time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "שעת הדיון הקבוע"
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "סוג הדיון",
+              "examples": [
+                "הקראה",
+                "הוכחות",
+                "טיעונים לעונש",
+                "גישור",
+                "מעצר",
+                "תזכורת",
+                "קדם משפט"
+              ]
+            },
+            "new_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "השעה המבוקשת — ל-change_hearing_time"
+            }
+          }
+        },
+        "prior_decision": {
+          "type": "object",
+          "description": "החלטה קודמת שהבקשה באה בהמשך לה (\"בהמשך להחלטת...\")",
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "תאריך ההחלטה"
+            },
+            "summary": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "תמצית ההחלטה"
+            }
+          }
+        },
+        "background": {
+          "type": "array",
+          "description": "רקע עובדתי כרונולוגי — כל פריט הופך לסעיף ממוספר",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "תאריך — נכתב כ\"ביום X\""
+                  },
+                  "text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "תוכן הפסקה"
+                  },
+                  "ref": {
+                    "enum": [
+                      "hearing"
+                    ],
+                    "description": "מרחיב למשפט התקן על קביעת הדיון, במקומו בכרונולוגיה"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "reason": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "enum": [
+                "medical",
+                "medical_family",
+                "counsel_personal",
+                "counsel_clash",
+                "counsel_abroad",
+                "probation_report",
+                "community_court",
+                "negotiation",
+                "summons",
+                "administrative",
+                "family_event",
+                "custom"
+              ],
+              "default": "custom",
+              "description": "קטגוריית הנימוק — קובעת את נוסח ברירת המחדל"
+            },
+            "details": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "נוסח הנימוק. גובר על נוסח ברירת המחדל של הקטגוריה"
+            },
+            "attachment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "אסמכתא — תיווסף בסוגריים כ\"מצ\"ב X\""
+            },
+            "clashing_cases": {
+              "type": "array",
+              "description": "דיונים מקבילים — ל-counsel_clash",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "court": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "בית המשפט"
+                  },
+                  "docket": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "מספר התיק"
+                  },
+                  "parties": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שמות הצדדים"
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "סוג הדיון"
+                  },
+                  "time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שעה"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "consent": {
+          "type": "object",
+          "description": "עמדת הצד שכנגד",
+          "properties": {
+            "status": {
+              "enum": [
+                "none",
+                "agreed",
+                "opposed",
+                "discretion",
+                "not_obtained",
+                "coordinated"
+              ],
+              "default": "none"
+            },
+            "counsel_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "שם ב\"כ הצד שכנגד"
+            },
+            "counsel_gender": {
+              "enum": [
+                "m",
+                "f"
+              ],
+              "default": "m"
+            },
+            "party_label": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "תווית הצד, אם שונה מברירת המחדל"
+            },
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "ציטוט מדויק של עמדת הצד שכנגד"
+            }
+          }
+        },
+        "co_counsel_consents": {
+          "type": "array",
+          "description": "עמדות בכ של נאשמים נוספים",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "שם עורך הדין"
+              },
+              "gender": {
+                "enum": [
+                  "m",
+                  "f"
+                ],
+                "default": "m"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "תפקידו, למשל 'ב\"כ הנאשמת 2'"
+              },
+              "status": {
+                "enum": [
+                  "none",
+                  "agreed",
+                  "opposed",
+                  "discretion",
+                  "not_obtained",
+                  "coordinated"
+                ],
+                "default": "agreed"
+              }
+            }
+          }
+        },
+        "proposed_dates": {
+          "type": "array",
+          "description": "מועדים חלופיים מוצעים",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "date"
+                ],
+                "properties": {
+                  "date": {
+                    "type": "string"
+                  },
+                  "from_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "\"החל משעה X\""
+                  },
+                  "at_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "\"בשעה X\""
+                  },
+                  "note": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "הערה בסוגריים"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "postponement_length": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "אורך הדחייה המבוקשת, למשל \"כחודש ימים\""
+        },
+        "coordinated_with_all_counsel": {
+          "type": "boolean",
+          "default": false,
+          "description": "מוסיף משפט שהמועדים תואמו עם כלל הסניגורים"
+        },
+        "relief": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "הסעד המבוקש — ל-procedural_order ו-free_form"
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "נושא הבקשה: מטרת הארכה / הגורם המזמן / מה להעלות לנט המשפט"
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "עד לאיזה תאריך מבוקשת הארכה"
+        },
+        "duration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "אורך הארכה, למשל \"יום אחד בלבד\""
+        },
+        "retroactive": {
+          "type": "boolean",
+          "default": false,
+          "description": "ארכה בדיעבד"
+        },
+        "extra_paragraphs": {
+          "type": "array",
+          "description": "פסקאות חופשיות — נוספות לפני הפסקה המבצעת",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attachments": {
+          "type": "array",
+          "description": "נספחים — נכתבים בשורת \"מצ\"ב\" נפרדת",
+          "items": {
+            "type": "string"
+          }
+        },
+        "filing_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "תאריך ההגשה — קובע את חותמת התאריך בשם הקובץ"
+        }
+      }
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "enum": [
+            "A"
+          ],
+          "default": "A",
+          "description": "פריסת הכותרת. כרגע קיימת פריסה A בלבד"
+        },
+        "numbered_dates": {
+          "type": "boolean",
+          "default": true,
+          "description": "האם המועדים המוצעים ממוספרים"
+        },
+        "bold_opening": {
+          "type": "boolean",
+          "default": true,
+          "description": "האם פסקת הפתיחה מודגשת"
+        }
+      }
+    }
+  }
+}

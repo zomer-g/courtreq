@@ -1,0 +1,56 @@
+{
+  "_source": "מרים לוי / בקשה לשינוי שעת דיון 11111-01-25 26062026.docx",
+  "case": {
+    "court": {
+      "name": "בבית המשפט השלום",
+      "city_line": "ברמלה/ראשון לציון"
+    },
+    "docket": {
+      "type": "ת\"פ",
+      "number": "11111-01-25"
+    },
+    "client": {
+      "name": "מרים לוי",
+      "gender": "f",
+      "role": "applicant"
+    },
+    "counsel": {
+      "name": "טליה גרידיש",
+      "gender": "f",
+      "license": "27517",
+      "address": "מרח' דרך מאיר וייסגל 2, פארק המדע רחובות",
+      "phone": "052-3307111",
+      "fax": "0773179346"
+    },
+    "opponent": {
+      "label": "המשיבה",
+      "name": "מדינת ישראל"
+    }
+  },
+  "request": {
+    "type": "change_hearing_time",
+    "filing_date": "26.6.2026",
+    "modifiers": {
+      "agreed": true
+    },
+    "hearing": {
+      "date": "28.6.2026",
+      "time": "8:30",
+      "new_time": "10:00"
+    },
+    "background": [
+      {
+        "ref": "hearing"
+      }
+    ],
+    "reason": {
+      "category": "counsel_personal"
+    },
+    "consent": {
+      "status": "agreed"
+    }
+  },
+  "render": {
+    "layout": "A"
+  }
+}

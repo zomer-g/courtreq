@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חיבור למערכת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/app/style.css?v=3">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("courtreq-theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<style>
+  main.doc { display: block; max-width: 940px; margin: 0 auto; padding: 20px 18px 48px; }
+  .doc section.pane { margin-bottom: 16px; }
+  .doc h2 { font-size: 1.1rem; margin: 0 0 4px; color: var(--text); }
+  .doc h2 + p { margin: 0 0 12px; color: var(--text-muted); font-size: .92rem; }
+  pre {
+    margin: 0;
+    padding: 14px 16px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    font: .86rem/1.7 ui-monospace, Consolas, "Courier New", monospace;
+    white-space: pre;
+    direction: ltr;
+    text-align: right;
+    color: var(--text);
+  }
+  pre.rtl { direction: rtl; }
+  .copy-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  table.grid { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  table.grid td, table.grid th { padding: 7px 8px; border-top: 1px solid var(--border); text-align: right; vertical-align: top; }
+  table.grid th { color: var(--text-muted); font-weight: 600; border-top: none; }
+  table.grid td:first-child { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .pill { display: inline-block; background: var(--primary-50); color: var(--accent-text); border-radius: 6px; padding: 2px 9px; font-family: ui-monospace, Consolas, monospace; font-size: .8rem; margin: 0 0 4px 4px; border: 1px solid var(--border); }
+  ul.rules { margin: 0; padding-inline-start: 20px; font-size: .92rem; line-height: 1.7; }
+  ul.rules li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="/app/" aria-label="מסמכי משרד — דף הבית">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18"></path><path d="M3 7h18"></path>
+        <path d="M6 7l-2.5 6a3 3 0 0 0 5 0L6 7z"></path>
+        <path d="M18 7l-2.5 6a3 3 0 0 0 5 0L18 7z"></path>
+        <path d="M8 21h8"></path>
+      </svg>
+      <span class="brand-text">מסמכי משרד</span>
+    </a>
+    <div class="navbar-tools">
+      <a class="nav-link" href="/app/">חזרה לאפליקציה</a>
+      <button type="button" class="btn-theme" aria-label="ערכת נושא">
+        <span class="theme-glyph" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<h1 class="sr-only">חיבור למערכת ניהול התיקים</h1>
+
+<main class="doc" id="main">
+
+  <section class="pane">
+    <h2>איך זה עובד</h2>
+    <p>מערכת ניהול התיקים מרכיבה את הטקסט, שולחת אותו ל-<code>/app/compose</code>, ומקבלת בחזרה
+    את ה-<code>spec</code>. את אותו <code>spec</code> שולחים ל-<code>/app/docx</code> לקובץ Word
+    או ל-<code>/app/gdoc</code> למסמך Google. השרת רץ מקומית על
+    <code id="origin"></code> ואינו דורש אימות.</p>
+    <pre id="flow"></pre>
+  </section>
+
+  <section class="pane">
+    <div class="copy-head">
+      <div><h2>פורמט הטקסט</h2><p>כל השדות. אפשר להשמיט כל שדה שאינו רלוונטי.</p></div>
+      <button class="ghost small" data-copy="template">העתק</button>
+    </div>
+    <pre class="rtl" id="template"></pre>
+  </section>
+
+  <section class="pane">
+    <div class="copy-head">
+      <div><h2>שדות לפי סוג בקשה</h2><p>נדרשים רק לסוגים המצוינים.</p></div>
+      <button class="ghost small" data-copy="extra">העתק</button>
+    </div>
+    <pre class="rtl" id="extra"></pre>
+  </section>
+
+  <section class="pane">
+    <h2>כללי הפורמט</h2>
+    <ul class="rules" id="rules"></ul>
+  </section>
+
+  <section class="pane">
+    <h2>ערכים סגורים</h2>
+    <p>המילים שהפרסר מזהה. אפשר לשלוח כל אחת מהן.</p>
+    <div id="vocab"></div>
+  </section>
+
+  <section class="pane">
+    <h2>כל השדות</h2>
+    <table class="grid"><thead><tr><th>שדה</th><th>משמעות</th></tr></thead>
+    <tbody id="fields"></tbody></table>
+  </section>
+
+  <section class="pane">
+    <div class="copy-head">
+      <div><h2>נקודות קצה</h2><p>גוף הבקשה והתשובה בכל אחת.</p></div>
+      <button class="ghost small" data-copy="endpoints">העתק כ-JSON</button>
+    </div>
+    <table class="grid"><thead><tr><th>קריאה</th><th>גוף</th><th>מחזיר</th></tr></thead>
+    <tbody id="endpoints"></tbody></table>
+  </section>
+
+  <section class="pane">
+    <div class="copy-head">
+      <div><h2>מבנה ה-JSON</h2><p>הפלט של <code>/app/compose</code> — אפשר גם לבנות אותו ישירות
+      ולדלג על הטקסט. הסכימה המלאה ב-<code>/schema</code>.</p></div>
+      <button class="ghost small" data-copy="json">העתק</button>
+    </div>
+    <pre id="json"></pre>
+  </section>
+
+  <section class="pane">
+    <div class="copy-head">
+      <div><h2>דוגמה מלאה</h2><p>Python ו-curl — טקסט נכנס, קובץ Word יוצא.</p></div>
+      <button class="ghost small" data-copy="snippet">העתק</button>
+    </div>
+    <pre id="snippet"></pre>
+  </section>
+
+  <p id="msg" class="note"></p>
+</main>
+
+<script src="/app/theme.js?v=3"></script>
+<script src="/app/integration.js?v=3"></script>
+</body>
+</html>

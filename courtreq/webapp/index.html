@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסמכי משרד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/app/style.css?v=3">
+<script>
+  /* apply the saved theme before first paint, to avoid a flash */
+  (function () {
+    try {
+      var t = localStorage.getItem("courtreq-theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="/app/" aria-label="מסמכי משרד — דף הבית">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18"></path><path d="M3 7h18"></path>
+        <path d="M6 7l-2.5 6a3 3 0 0 0 5 0L6 7z"></path>
+        <path d="M18 7l-2.5 6a3 3 0 0 0 5 0L18 7z"></path>
+        <path d="M8 21h8"></path>
+      </svg>
+      <span class="brand-text">מסמכי משרד</span>
+    </a>
+    <nav class="navbar-nav" id="family" aria-label="סוג המסמך">
+      <button type="button" class="nav-link is-active" data-family="filing"
+              aria-current="page">בקשה לבית משפט</button>
+      <button type="button" class="nav-link" data-family="power_of_attorney">ייפוי כוח</button>
+      <button type="button" class="nav-link" data-family="fee_agreement">הסכם שכר טרחה</button>
+    </nav>
+    <div class="navbar-tools">
+      <button type="button" id="manage-lawyers" class="nav-link">עורכי דין</button>
+      <a class="nav-link" href="/app/integration">חיבור למערכת</a>
+      <button type="button" class="btn-theme" aria-label="ערכת נושא">
+        <span class="theme-glyph" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="layout" id="main">
+
+  <h1 class="sr-only">עורך מסמכי המשרד</h1>
+
+  <!-- ------------------------------------------------------ case rail -->
+  <aside class="rail pane">
+    <div class="pane-head">
+      <label>התיקים שלי</label>
+      <button id="case-new" class="ghost small">+ תיק</button>
+    </div>
+    <input id="case-search" type="search" placeholder="חיפוש תיק…" dir="rtl">
+    <ul id="case-list" class="case-list"></ul>
+    <p id="case-empty" class="note" hidden>
+      עוד אין תיקים. <b>+ תיק</b> פותח תיק חדש, ואפשר גם לייבא את הפרטים מבקשה
+      שכבר הוגשה.
+    </p>
+  </aside>
+
+  <!-- --------------------------------------------------------- editor -->
+  <section class="pane editor">
+    <div class="pane-head">
+      <div id="case-title" class="case-title">לא נבחר תיק</div>
+      <div class="pane-actions">
+        <button id="case-edit" class="ghost small" hidden>ערוך תיק</button>
+        <div class="seg" id="mode">
+          <button data-mode="form" class="on">טופס</button>
+          <button data-mode="text">טקסט חופשי</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="type-bar" class="type-bar"></div>
+
+    <div id="signer" class="field" hidden>
+      <label>החתום על המסמך</label>
+      <div id="signer-chips" class="chips"></div>
+    </div>
+
+    <div id="form-view"></div>
+
+    <div id="text-view" hidden>
+      <textarea id="source" spellcheck="false" dir="rtl"
+        placeholder="בית משפט: בבית המשפט השלום, ברמלה/ראשון לציון&#10;תיק: ת&quot;פ 11111-01-25&#10;לקוח: מרים לוי (נקבה)&#10;עו&quot;ד: טליה גרידיש, מ.ר. 27517&#10;&#10;סוג: פטור מהתייצבות&#10;דיון: 18.9.2025, הקראה&#10;נימוק: רפואי — נכון לרגעים אלה מצויה המבקשת באשפוז"></textarea>
+      <p class="note">כאן אפשר לכתוב הכול מאפס, בלי לבחור תיק. הכפתור <b>טופס</b> חוזר
+      למצב המובנה — מה שכתבת כאן לא נגרר אליו.</p>
+    </div>
+
+    <div id="messages"></div>
+  </section>
+
+  <!-- -------------------------------------------------------- preview -->
+  <section class="pane preview-pane">
+    <div class="pane-head">
+      <label>תצוגה מקדימה</label>
+      <span id="status" class="status"></span>
+    </div>
+    <article id="preview" class="preview" dir="rtl"></article>
+    <div class="actions">
+      <button id="word" class="primary">הורד Word</button>
+      <button id="pdf">הורד PDF</button>
+      <button id="gdoc">צור Google Docs</button>
+      <button id="copy-text" class="ghost">העתק כטקסט</button>
+      <button id="json" class="ghost">העתק JSON</button>
+    </div>
+    <p id="gdoc-note" class="note" hidden></p>
+  </section>
+
+</main>
+
+<!-- ------------------------------------------------------- case dialog -->
+<dialog id="case-dialog">
+  <form method="dialog" class="dialog-body">
+    <h2 id="case-dialog-title">תיק חדש</h2>
+
+    <div class="import-row">
+      <button type="button" id="import-toggle" class="ghost small">
+        ייבא מבקשה קיימת
+      </button>
+      <span class="note">חוסך הקלדה — הפרטים נשלפים מהכותרת</span>
+    </div>
+
+    <div id="import-box" hidden>
+      <label>נתיב לקובץ .docx</label>
+      <div class="row">
+        <input id="import-path" type="text" dir="ltr"
+               placeholder="I:\Shared drives\משרד\מרים לוי\בקשה....docx">
+        <button type="button" id="import-path-go" class="small">קרא</button>
+      </div>
+      <label>או הדבק את נוסח הבקשה</label>
+      <textarea id="import-text" rows="4" dir="rtl"></textarea>
+      <button type="button" id="import-text-go" class="small">שלוף פרטים</button>
+      <div id="import-notes"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="field"><label>בית המשפט</label>
+        <input id="f-court" placeholder="בבית המשפט השלום"></div>
+      <div class="field"><label>עיר</label>
+        <input id="f-city" placeholder="ברמלה/ראשון לציון"></div>
+      <div class="field"><label>שופט/ת</label>
+        <input id="f-judge" placeholder="א. לביא"></div>
+      <div class="field"><label>סוג תיק</label>
+        <input id="f-dtype" placeholder='ת"פ'></div>
+      <div class="field"><label>מספר תיק</label>
+        <input id="f-dnum" placeholder="11111-01-25"></div>
+      <div class="field"><label>סימון בכתב האישום</label>
+        <input id="f-dindex" placeholder="נאשם 2"></div>
+    </div>
+
+    <h3>הלקוח</h3>
+    <div class="grid2">
+      <div class="field"><label>שם</label><input id="f-client"></div>
+      <div class="field"><label>ת"ז</label><input id="f-cid"></div>
+    </div>
+    <div class="field"><label>מגדר — מטה את כל נוסח הבקשה</label>
+      <div id="f-gender" class="chips"></div></div>
+    <div class="field"><label>תפקיד בתיק</label>
+      <div id="f-role" class="chips"></div></div>
+
+    <h3>החתימה</h3>
+    <div class="field"><label>עורך הדין החתום</label>
+      <div id="f-lawyer" class="chips"></div></div>
+
+    <h3>הצד שכנגד</h3>
+    <div class="grid2">
+      <div class="field"><label>תווית</label>
+        <input id="f-opp-label" placeholder="המשיבה"></div>
+      <div class="field"><label>שם</label>
+        <input id="f-opp-name" placeholder="מדינת ישראל"></div>
+      <div class="field"><label>ב"כ</label><input id="f-opp-counsel"></div>
+    </div>
+
+    <h3>נאשמים נוספים</h3>
+    <div id="f-coparties"></div>
+    <button type="button" id="f-coparty-add" class="ghost small">+ נאשם</button>
+
+    <div id="case-dialog-msg" class="msg error" hidden></div>
+
+    <menu>
+      <button type="button" id="case-delete" class="ghost danger" hidden>מחק תיק</button>
+      <span class="spacer"></span>
+      <button value="cancel" class="ghost">ביטול</button>
+      <button type="button" id="case-save" class="primary">שמור</button>
+    </menu>
+  </form>
+</dialog>
+
+<!-- ----------------------------------------------------- lawyer dialog -->
+<dialog id="lawyer-dialog">
+  <form method="dialog" class="dialog-body">
+    <h2>עורכי דין</h2>
+    <p class="note">מי שחתום על הבקשה. המגדר מטה את ההתייחסויות ל"הח״מ" בגוף המסמך.</p>
+    <ul id="lawyer-list" class="lawyer-list"></ul>
+
+    <h3 id="lawyer-form-title">עורך דין חדש</h3>
+    <div class="grid2">
+      <div class="field"><label>שם</label><input id="l-name"></div>
+      <div class="field"><label>מ.ר.</label><input id="l-license"></div>
+      <div class="field"><label>טלפון</label><input id="l-phone"></div>
+      <div class="field"><label>פקס</label><input id="l-fax"></div>
+      <div class="field"><label>דוא"ל</label><input id="l-email"></div>
+    </div>
+    <div class="field"><label>כתובת</label><input id="l-address"></div>
+    <div class="field"><label>מגדר</label><div id="l-gender" class="chips"></div></div>
+
+    <div id="lawyer-dialog-msg" class="msg error" hidden></div>
+
+    <menu>
+      <button type="button" id="lawyer-reset" class="ghost">נקה</button>
+      <span class="spacer"></span>
+      <button value="cancel" class="ghost">סגור</button>
+      <button type="button" id="lawyer-save" class="primary">שמור</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="/app/theme.js?v=3"></script>
+<script src="/app/app.js?v=3"></script>
+</body>
+</html>

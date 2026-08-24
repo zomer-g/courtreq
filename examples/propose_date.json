@@ -1,0 +1,61 @@
+{
+  "_source": "מרים לוי / מועד מוצע 66666-06-26 07072026.docx",
+  "case": {
+    "court": {
+      "name": "בבית המשפט השלום",
+      "city_line": "ברמלה/ראשון לציון"
+    },
+    "docket": {
+      "type": "ג\"פ",
+      "number": "66666-06-26"
+    },
+    "client": {
+      "name": "מרים לוי",
+      "gender": "f",
+      "role": "applicant"
+    },
+    "counsel": {
+      "name": "טליה גרידיש",
+      "gender": "f",
+      "license": "27517",
+      "address": "מרח' דרך מאיר וייסגל 2, פארק המדע רחובות",
+      "phone": "052-3307111",
+      "fax": "0773179346"
+    },
+    "opponent": {
+      "label": "המשיבה",
+      "name": "מדינת ישראל"
+    }
+  },
+  "request": {
+    "type": "propose_date",
+    "filing_date": "7.7.2026",
+    "hearing": {
+      "kind": "גישור"
+    },
+    "prior_decision": {
+      "summary": "דחיית דיון הגישור"
+    },
+    "coordinated_with_all_counsel": true,
+    "consent": {
+      "status": "coordinated",
+      "counsel_name": null
+    },
+    "co_counsel_consents": [
+      {
+        "name": "חיים גל",
+        "role": "ב\"כ נאשמת 2",
+        "status": "coordinated"
+      }
+    ],
+    "proposed_dates": [
+      {
+        "date": "9.9.2026",
+        "from_time": "12:00"
+      }
+    ]
+  },
+  "render": {
+    "layout": "A"
+  }
+}

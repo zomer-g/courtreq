@@ -1,0 +1,33 @@
+# byte-compiled / build
+__pycache__/
+*.pyc
+build/
+.pytest_cache/
+
+# Windows shortcut built by tools/make_shortcut
+courtreq-app.lnk
+
+# Google OAuth — never commit
+credentials.json
+token.json
+
+# local user data (the real store lives in ~/.courtreq, never in the repo,
+# but guard against a local copy holding real client cases/lawyers)
+.courtreq/
+cases.json
+lawyers.json
+
+# generated documents may contain real client data — never commit them.
+# the committed Word templates under templates/ are the only exception.
+*.docx
+*.pdf
+!templates/*.docx
+
+# environments / editors / OS
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

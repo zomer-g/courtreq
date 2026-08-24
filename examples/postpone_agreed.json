@@ -1,0 +1,68 @@
+{
+  "_source": "דוד כהן / 33333-03-22 בקשה בהסכמה לדחיית דיון 19102025.docx",
+  "case": {
+    "court": {
+      "name": "בבית המשפט השלום",
+      "city_line": "בפתח תקווה",
+      "judge": "א. לביא"
+    },
+    "docket": {
+      "type": "ת\"פ",
+      "number": "33333-03-22"
+    },
+    "client": {
+      "name": "דוד כהן",
+      "gender": "m",
+      "role": "applicant"
+    },
+    "counsel": {
+      "name": "טליה גרידיש",
+      "gender": "f",
+      "license": "27517",
+      "address": "מרח' דרך מאיר וייסגל 2, פארק המדע רחובות",
+      "phone": "052-3307111",
+      "fax": "0773179346"
+    },
+    "opponent": {
+      "label": "המשיבה",
+      "name": "מדינת ישראל",
+      "counsel": "רבקה אבן"
+    }
+  },
+  "request": {
+    "type": "postpone_hearing",
+    "filing_date": "19.10.2025",
+    "modifiers": {
+      "urgent": true,
+      "agreed": true
+    },
+    "hearing": {
+      "date": "20.10.2025",
+      "kind": "טיעונים לעונש"
+    },
+    "reason": {
+      "category": "community_court"
+    },
+    "consent": {
+      "status": "agreed",
+      "counsel_name": "אבי בר"
+    },
+    "proposed_dates": [
+      {
+        "date": "1.12.2025",
+        "from_time": "11:30"
+      },
+      {
+        "date": "8.12.2025",
+        "from_time": "11:30"
+      },
+      {
+        "date": "24.12.2025",
+        "from_time": "11:30"
+      }
+    ]
+  },
+  "render": {
+    "layout": "A"
+  }
+}
